@@ -1,0 +1,9 @@
+# 정적 화면(index.html)은 dist 폴더로 복사해서 배포하고,
+# netlify/functions 안의 서버 함수(학생 글 공용 저장소)를 함께 배포합니다.
+[build]
+  command = "mkdir -p dist && cp index.html writing-template.png dist/"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
